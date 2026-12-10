@@ -18,7 +18,7 @@ GitLab MR Webhook → git diff → 智谱 GLM 审查 → 评论写回 MR。
 
 1. **Python ≥ 3.10**(`python --version` 检查)
 2. **git**(`git --version` 检查,需能访问公司 GitLab)
-3. 安装依赖(本机此前已装过 fastapi/uvicorn/requests,只需补 pyyaml):
+
 
 ```powershell
 pip install -r requirements.txt
@@ -47,8 +47,7 @@ pip install -r requirements.txt
 
 ## 四、启动
 
-```powershell
-cd D:\ai-code-review-local
+```
 python review.py
 ```
 
