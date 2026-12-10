@@ -1,0 +1,52 @@
+# ============================================================
+#  ai-code-review-glm 本地测试版配置文件
+#  填好下面 3 个必填项即可启动:
+#    1. zai.api_key        智谱 API Key
+#    2. gitlab.url / gitlab.token   GitLab 地址与访问令牌
+#    3. gitlab.webhook_secret       自定义随机串(与 GitLab Webhook 配置一致)
+# ============================================================
+
+# ---- 智谱 GLM ----
+zai:
+  # API 端点(按你的 Key 类型二选一):
+  #   标准模型 API Key     → https://open.bigmodel.cn/api/paas/v4   (默认)
+  #   GLM Coding Plan Key → https://open.bigmodel.cn/api/coding/paas/v4
+  base_url: https://open.bigmodel.cn/api/paas/v4
+
+  # 智谱 API Key(必填;也可用环境变量 ZAI_API_KEY 覆盖)
+  api_key: "在这里粘贴你的智谱APIKey"
+
+  # 模型名:glm-5.3-flash(默认)/ glm-5.3 / glm-5.4
+  model: glm-5.3-flash
+
+  # 单次调用超时(秒)
+  timeout: 120
+
+# ---- GitLab ----
+gitlab:
+  # GitLab 根地址(必填;推荐带 https:// 前缀,只填域名会自动补 https://)
+  url: https://xianglongshibazhang.com
+
+  # GitLab 个人访问令牌(必填;需 api + read_repository 权限;
+  # 用于拉取代码和发表 MR 评论。也可用环境变量 GITLAB_TOKEN 覆盖)
+  token: "在这里粘贴你的GitLab令牌"
+
+  # Webhook 鉴权密钥(必填;自定义随机字符串,
+  # 必须与 GitLab 项目 → Settings → Webhooks 里填的 Secret token 一致。
+  # 也可用环境变量 WEBHOOK_SECRET 覆盖)
+  webhook_secret: "改成你自己的随机串"
+
+# ---- 服务 ----
+server:
+  # 本地监听端口(命令行 --port 可临时覆盖)
+  port: 8000
+
+  # 同时处理的审查任务数
+  workers: 2
+
+  # 发给 GLM 的 diff 最大字符数(超出自动截断)
+  diff_max_chars: 60000
+
+  # 允许的项目白名单(逗号分隔的 path_with_namespace,如 "group-a/repo1,group-b/repo2")
+  # 留空或注释 = 接收所有项目的 Webhook
+  # allowed_projects: "group-a/repo1,group-b/repo2"
