@@ -1,11 +1,9 @@
-# ai-code-review-glm 本地测试版(Windows 单机部署)
+# ai-code-review-glm 
 
 GitLab MR Webhook → git diff → 智谱 GLM 审查 → 评论写回 MR。
-这是为**本地 Windows 电脑**准备的极简测试包:**一个 py + 一个 config + 本文档**,不含 Docker/Jenkins/K8S。
+这是极简测试包:**一个 py + 一个 config + 本文档**,不含 Docker/Jenkins/K8S。
 
-> 目录位置:`D:\ai-code-review-local\`(独立目录,**不是 git 仓库**,与源码仓库互不影响)。
 
----
 
 ## 一、文件清单
 
